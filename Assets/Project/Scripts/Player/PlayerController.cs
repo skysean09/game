@@ -4,7 +4,8 @@ public class PlayerController : MonoBehaviour
 {
     private IInputProvider input;
     private IRotatable rotate;
-    private IMoveable move;
+    private IMoveable move; 
+    private IAttackable attack;
     private CameraController cameraZoom;
     private PlayerStats playerStats;
 
@@ -15,8 +16,10 @@ public class PlayerController : MonoBehaviour
         move = GetComponent<IMoveable>();
         cameraZoom = GetComponent<CameraController>();
         playerStats = GetComponent<PlayerStats>();
+        attack = GetComponent<IAttackable>();
 
-        input.OnJump += move.Jump;
+        input.OnJump += move.Jump; 
+        input.OnAttack += attack.Attack;
         input.OnADSPressed += playerStats.StartADS;
         input.OnADSReleased += playerStats.StopADS;
     }

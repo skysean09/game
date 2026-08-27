@@ -2,7 +2,8 @@
 {
     MoveSpeed,
     RotationSpeed,
-    Zoom
+    Zoom,
+    AttackSpeed, AttackDamage, AttackRange,
 }
 
 public enum ModifyType
